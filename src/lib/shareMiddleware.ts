@@ -8,7 +8,7 @@ import {
   type ShareListingData,
   type ShareMetadata,
   type ShareServiceData,
-} from './shareMetadata.ts';
+} from './shareMetadata';
 
 export interface ShareHandlerOptions {
   fetchImpl?: typeof fetch;

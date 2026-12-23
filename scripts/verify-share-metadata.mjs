@@ -2,9 +2,20 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
+import { registerHooks } from 'node:module';
 import path from 'node:path';
-import { handleShareRequest } from '../src/lib/shareMiddleware.ts';
-import { toAbsoluteImageUrl } from '../src/lib/shareMetadata.ts';
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (context.parentURL?.endsWith('.ts') && specifier.startsWith('.') && !path.extname(specifier)) {
+      return nextResolve(`${specifier}.ts`, context);
+    }
+    return nextResolve(specifier, context);
+  },
+});
+
+const { handleShareRequest } = await import('../src/lib/shareMiddleware.ts');
+const { toAbsoluteImageUrl } = await import('../src/lib/shareMetadata.ts');
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const baseHtml = await readFile(path.join(root, 'dist', 'index.html'), 'utf8');
