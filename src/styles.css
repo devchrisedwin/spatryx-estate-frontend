@@ -53,9 +53,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 10% 0%, rgba(139, 92, 246, 0.06), transparent 28rem),
-    var(--surface);
+  background: var(--surface);
   color: var(--ink);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -141,9 +139,7 @@ h3 {
 }
 
 .section-tinted {
-  background:
-    radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.08), transparent 26rem),
-    var(--surface-tint);
+  background: var(--surface-tint);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -193,7 +189,7 @@ h3 {
 
 .button.primary {
   color: #fff;
-  background: linear-gradient(135deg, var(--violet-700), var(--violet-600));
+  background: var(--violet-700);
   box-shadow: 0 10px 24px rgba(124, 58, 237, 0.25);
 }
 
@@ -404,7 +400,7 @@ h3 {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--violet-700), var(--violet-500));
+  background: var(--violet-700);
   color: #fff;
   font-size: 0.75rem;
   font-weight: 800;
@@ -479,46 +475,8 @@ h3 {
   position: relative;
   overflow: hidden;
   padding: 92px 0 104px;
-  background:
-    linear-gradient(135deg, rgba(33, 11, 74, 0.96), rgba(76, 29, 149, 0.96) 52%, rgba(109, 40, 217, 0.95)),
-    var(--violet-900);
+  background: var(--violet-900);
   color: #fff;
-}
-
-.hero::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 80%);
-  pointer-events: none;
-}
-
-.hero-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(2px);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.hero-orb-one {
-  top: -18rem;
-  right: -12rem;
-  width: 44rem;
-  height: 44rem;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.55), transparent 62%);
-}
-
-.hero-orb-two {
-  bottom: -22rem;
-  left: -10rem;
-  width: 38rem;
-  height: 38rem;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.24), transparent 66%);
 }
 
 .hero-grid {
@@ -806,11 +764,12 @@ h3 {
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  padding: 24px;
-  border: 1px solid var(--line);
+  padding: 26px 24px 24px;
+  border: 1px solid #e5dcf8;
+  border-top: 4px solid var(--violet-600);
   border-radius: var(--radius-lg);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
+  background: #f7f4ff;
+  box-shadow: 0 4px 18px rgba(46, 16, 101, 0.05);
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
@@ -819,8 +778,15 @@ h3 {
 
 .service-card:hover {
   transform: translateY(-5px);
-  border-color: #d9cff8;
-  box-shadow: var(--shadow-md);
+  border-color: #cbb9f5;
+  border-top-color: var(--violet-700);
+  box-shadow: 0 18px 42px rgba(46, 16, 101, 0.12);
+}
+
+.service-card .pill.soft {
+  color: var(--violet-800);
+  background: #fff;
+  border-color: #e5dcf8;
 }
 
 .service-card-top {
@@ -839,9 +805,17 @@ h3 {
   height: 48px;
   flex-shrink: 0;
   overflow: hidden;
+  border: 1px solid #ded2fa;
   border-radius: 15px;
   color: var(--violet-700);
-  background: linear-gradient(135deg, var(--violet-50), var(--violet-100));
+  background: var(--violet-100);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.service-card:hover .service-icon {
+  color: #fff;
+  background: var(--violet-700);
+  border-color: var(--violet-700);
 }
 
 .service-icon img {
@@ -875,7 +849,7 @@ h3 {
   gap: 12px;
   margin-top: auto;
   padding-top: 18px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #e3d9f8;
 }
 
 .price {
@@ -892,13 +866,13 @@ h3 {
   height: 34px;
   border-radius: 50%;
   color: var(--violet-700);
-  background: var(--violet-50);
+  background: #ede6ff;
   transition: background 150ms ease, color 150ms ease;
 }
 
 .service-card:hover .card-arrow {
   color: #fff;
-  background: var(--violet-600);
+  background: var(--violet-700);
 }
 
 /* Listing cards */
@@ -914,9 +888,7 @@ h3 {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.18), transparent 50%),
-    var(--violet-50);
+  background: var(--violet-50);
 }
 
 .listing-media img {
@@ -1079,9 +1051,7 @@ h3 {
   gap: 36px;
   padding: clamp(32px, 5vw, 58px);
   border-radius: var(--radius-xl);
-  background:
-    radial-gradient(circle at 88% 20%, rgba(167, 139, 250, 0.45), transparent 22rem),
-    linear-gradient(135deg, var(--violet-950), var(--violet-800));
+  background: var(--violet-900);
   color: #fff;
   box-shadow: var(--shadow-lg);
 }
@@ -1112,20 +1082,8 @@ h3 {
   position: relative;
   overflow: hidden;
   padding: 76px 0 70px;
-  background:
-    radial-gradient(circle at 85% 10%, rgba(167, 139, 250, 0.34), transparent 26rem),
-    linear-gradient(135deg, var(--violet-950), var(--violet-800));
+  background: var(--violet-900);
   color: #fff;
-}
-
-.page-hero::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-  background-size: 26px 26px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), transparent);
-  pointer-events: none;
 }
 
 .page-hero .container {
@@ -1251,9 +1209,7 @@ h3 {
 
 .service-hero {
   padding: 54px 0 64px;
-  background:
-    radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.1), transparent 26rem),
-    var(--violet-50);
+  background: var(--violet-50);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1767,9 +1723,7 @@ h3 {
 /* Auth */
 .auth-section {
   padding: 64px 0 84px;
-  background:
-    radial-gradient(circle at 5% 20%, rgba(139, 92, 246, 0.08), transparent 24rem),
-    var(--surface-soft);
+  background: var(--surface-soft);
 }
 
 .auth-shell {
@@ -1793,9 +1747,7 @@ h3 {
 
 .auth-aside {
   padding: clamp(34px, 5vw, 58px);
-  background:
-    radial-gradient(circle at 80% 10%, rgba(167, 139, 250, 0.42), transparent 22rem),
-    linear-gradient(135deg, var(--violet-950), var(--violet-800));
+  background: var(--violet-900);
   color: #fff;
 }
 
@@ -2391,9 +2343,7 @@ h3 {
 .skeleton {
   display: block;
   border-radius: 8px;
-  background: linear-gradient(90deg, #f1eef8 25%, #faf8ff 50%, #f1eef8 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  background: #f1eef8;
 }
 
 .skeleton-media {
@@ -2411,17 +2361,9 @@ h3 {
   width: 62%;
 }
 
-@keyframes shimmer {
-  to {
-    background-position: -200% 0;
-  }
-}
-
 .site-footer {
   padding: 64px 0 26px;
-  background:
-    radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.22), transparent 24rem),
-    var(--violet-950);
+  background: var(--violet-950);
   color: rgba(255, 255, 255, 0.72);
 }
 

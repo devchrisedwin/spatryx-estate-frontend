@@ -108,8 +108,6 @@ export function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="hero-orb hero-orb-one" aria-hidden="true" />
-        <div className="hero-orb hero-orb-two" aria-hidden="true" />
         <div className="container hero-grid">
           <div className="hero-copy">
             <span className="eyebrow light">
