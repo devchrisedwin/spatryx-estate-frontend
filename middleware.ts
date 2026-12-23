@@ -1,4 +1,4 @@
-import { handleShareRequest } from './src/lib/shareMiddleware';
+import { handleShareRequest } from './src/lib/shareMiddleware.js';
 
 export const config = {
   runtime: 'nodejs',

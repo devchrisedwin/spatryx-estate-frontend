@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -7,8 +8,15 @@ import path from 'node:path';
 
 registerHooks({
   resolve(specifier, context, nextResolve) {
-    if (context.parentURL?.endsWith('.ts') && specifier.startsWith('.') && !path.extname(specifier)) {
-      return nextResolve(`${specifier}.ts`, context);
+    if (context.parentURL?.endsWith('.ts') && specifier.startsWith('.')) {
+      if (specifier.endsWith('.js')) {
+        const tsSpecifier = specifier.replace(/\.js$/, '.ts');
+        if (existsSync(fileURLToPath(new URL(tsSpecifier, context.parentURL)))) {
+          return nextResolve(tsSpecifier, context);
+        }
+      } else if (!path.extname(specifier)) {
+        return nextResolve(`${specifier}.ts`, context);
+      }
     }
     return nextResolve(specifier, context);
   },

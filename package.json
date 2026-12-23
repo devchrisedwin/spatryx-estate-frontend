@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "verify:metadata": "node scripts/verify-share-metadata.mjs"
+    "verify:metadata": "node scripts/verify-share-metadata.mjs",
+    "verify:deployment": "node scripts/verify-middleware-deployment.mjs"
   },
   "dependencies": {
     "axios": "^1.7.9",
